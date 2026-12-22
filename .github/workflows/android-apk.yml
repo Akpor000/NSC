@@ -28,6 +28,11 @@ jobs:
           java-version: '21'
       - name: Install dependencies
         run: npm install
+      - name: Add NSC favicon to the packaged app
+        run: |
+          mkdir -p www
+          curl -fL "https://raw.githubusercontent.com/Akpor000/NSC/main/neropay-app-icon.png.png.png" -o www/nsc-favicon.png
+          test -s www/nsc-favicon.png
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Capacitor
@@ -36,9 +41,9 @@ jobs:
         run: |
           # Remove any default vector foregrounds across the whole generated Android project.
           find android -type f -path '*/drawable-anydpi*/ic_launcher_foreground.xml' -print -delete
-      - name: Download NeroPay logo and generate Android launcher icons
+      - name: Generate Android launcher icons from the NSC favicon
         run: |
-          curl -fL "https://raw.githubusercontent.com/Akpor000/NSC/main/neropay-app-icon.png.png.png" -o /tmp/neropay-logo.png
+          cp www/nsc-favicon.png /tmp/neropay-logo.png
           python -m pip install pillow
           python - <<'PY'
           from PIL import Image, ImageOps
