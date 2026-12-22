@@ -105,3 +105,4 @@ function closeModal(){document.getElementById('modalBackdrop').classList.remove(
 function submitPreview(){const amount=document.getElementById('fAmount');const account=document.getElementById('fAccount')||document.getElementById('fPhone');if(amount&&(!amount.value||Number(amount.value)<=0)){toast('Enter a valid amount to continue');return}if(account&&account.value.trim().length<6){toast('Please check the account or phone number');return}closeModal();toast(currentService+' preview completed — no payment was made')}
 </script>
 </body></html>
+<!-- Android launcher icon rebuild verification -->
