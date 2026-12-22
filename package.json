@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "NeroPay Android wrapper with updated glossy NSC launcher icon",
   "scripts": {
     "android": "npx cap sync android"
   },
