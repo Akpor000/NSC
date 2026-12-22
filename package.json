@@ -1,9 +1,9 @@
 {
   "name": "neropay-mobile-android",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
-  "description": "NeroPay Android wrapper with updated glossy NSC launcher icon",
+  "description": "NeroPay Android wrapper with refreshed glossy NSC launcher icon",
   "scripts": {
     "android": "npx cap sync android"
   },
