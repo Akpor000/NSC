@@ -33,6 +33,8 @@ jobs:
         run: npx cap sync android
       - name: Download NeroPay logo and generate Android launcher icons
         run: |
+          # Remove Capacitor's default Android robot foreground vector; it overrides our PNG on Android 7+.
+          rm -f android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
           curl -fL "https://neropay-mobile-4bje7h.v2.appdeploy.ai/resources/nsc-app-icon.webp" -o /tmp/neropay-logo.webp
           python -m pip install pillow
           python - <<'PY'
