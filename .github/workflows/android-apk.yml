@@ -31,15 +31,13 @@ jobs:
         run: npx cap add android
       - name: Download NeroPay logo and generate Android launcher icons
         run: |
-          curl -fL "https://neropay-mobile-4bje7h.v2.appdeploy.ai/resources/nsc-logo.webp" -o /tmp/neropay-logo.webp
+          curl -fL "https://neropay-mobile-4bje7h.v2.appdeploy.ai/resources/nsc-app-icon.webp" -o /tmp/neropay-logo.webp
           python -m pip install pillow
           python - <<'PY'
           from PIL import Image, ImageOps
           from pathlib import Path
-          import xml.etree.ElementTree as ET
           root = Path("android/app/src/main/res")
           logo = Image.open("/tmp/neropay-logo.webp").convert("RGBA")
-          # Keep the full NSC badge visible inside the Android launcher safe area.
           bg = Image.new("RGBA", (432, 432), (255, 255, 255, 255))
           contained = ImageOps.contain(logo, (350, 350), Image.Resampling.LANCZOS)
           bg.alpha_composite(contained, ((432-contained.width)//2, (432-contained.height)//2))
