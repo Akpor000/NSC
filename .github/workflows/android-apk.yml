@@ -35,7 +35,7 @@ jobs:
       - name: Remove conflicting default Android launcher foreground resources
         run: |
           # Remove any default vector foregrounds across the whole generated Android project.
-          find android -type f \\( -path '*/drawable-anydpi-v24/ic_launcher_foreground.xml' -o -path '*/drawable-anydpi/ic_launcher_foreground.xml' \\) -print -delete
+          find android -type f -path '*/drawable-anydpi*/ic_launcher_foreground.xml' -print -delete
       - name: Download NeroPay logo and generate Android launcher icons
         run: |
           curl -fL "https://raw.githubusercontent.com/Akpor000/NSC/main/neropay-app-icon.png.png.png" -o /tmp/neropay-logo.png
@@ -70,7 +70,7 @@ jobs:
       - name: Verify launcher foreground resources before build
         run: |
           test -f android/app/src/main/res/drawable/ic_launcher_foreground.png
-          if find android -type f -path '*/drawable-anydpi-v24/ic_launcher_foreground.xml' | grep -q .; then
+          if find android -type f -path '*/drawable-anydpi*/ic_launcher_foreground.xml' | grep -q .; then
             echo "Conflicting vector launcher foreground still exists"
             exit 1
           fi
