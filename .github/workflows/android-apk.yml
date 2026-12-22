@@ -29,6 +29,8 @@ jobs:
         run: npm install
       - name: Generate Android project
         run: npx cap add android
+      - name: Sync Capacitor
+        run: npx cap sync android
       - name: Download NeroPay logo and generate Android launcher icons
         run: |
           curl -fL "https://neropay-mobile-4bje7h.v2.appdeploy.ai/resources/nsc-app-icon.webp" -o /tmp/neropay-logo.webp
@@ -60,8 +62,6 @@ jobs:
           vals.mkdir(parents=True,exist_ok=True)
           (vals/"ic_launcher_background.xml").write_text('''<resources><color name="ic_launcher_background">#FFFFFF</color></resources>''')
           PY
-      - name: Sync Capacitor
-        run: npx cap sync android
       - name: Build debug APK
         run: |
           cd android
