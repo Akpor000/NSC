@@ -35,13 +35,13 @@ jobs:
         run: |
           # Remove Capacitor's default Android robot foreground vector; it overrides our PNG on Android 7+.
           rm -f android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
-          curl -fL "https://neropay-mobile-4bje7h.v2.appdeploy.ai/resources/nsc-app-icon.webp" -o /tmp/neropay-logo.webp
+          curl -fL "https://raw.githubusercontent.com/Akpor000/NSC/main/neropay-app-icon.png.png" -o /tmp/neropay-logo.png
           python -m pip install pillow
           python - <<'PY'
           from PIL import Image, ImageOps
           from pathlib import Path
           root = Path("android/app/src/main/res")
-          logo = Image.open("/tmp/neropay-logo.webp").convert("RGBA")
+          logo = Image.open("/tmp/neropay-logo.png").convert("RGBA")
           bg = Image.new("RGBA", (432, 432), (255, 255, 255, 255))
           contained = ImageOps.contain(logo, (350, 350), Image.Resampling.LANCZOS)
           bg.alpha_composite(contained, ((432-contained.width)//2, (432-contained.height)//2))
