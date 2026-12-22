@@ -32,10 +32,12 @@ jobs:
         run: npx cap add android
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Remove conflicting default Android launcher foreground resources
+        run: |
+          # Remove any default vector foregrounds across the whole generated Android project.
+          find android -type f \\( -path '*/drawable-anydpi-v24/ic_launcher_foreground.xml' -o -path '*/drawable-anydpi/ic_launcher_foreground.xml' \\) -print -delete
       - name: Download NeroPay logo and generate Android launcher icons
         run: |
-          # Remove Capacitor's default Android robot foreground vector; it overrides our PNG on Android 7+.
-          rm -f android/app/src/main/res/drawable-anydpi-v24/ic_launcher_foreground.xml
           curl -fL "https://raw.githubusercontent.com/Akpor000/NSC/main/neropay-app-icon.png.png.png" -o /tmp/neropay-logo.png
           python -m pip install pillow
           python - <<'PY'
@@ -65,6 +67,13 @@ jobs:
           vals.mkdir(parents=True,exist_ok=True)
           (vals/"ic_launcher_background.xml").write_text('''<resources><color name="ic_launcher_background">#FFFFFF</color></resources>''')
           PY
+      - name: Verify launcher foreground resources before build
+        run: |
+          test -f android/app/src/main/res/drawable/ic_launcher_foreground.png
+          if find android -type f -path '*/drawable-anydpi-v24/ic_launcher_foreground.xml' | grep -q .; then
+            echo "Conflicting vector launcher foreground still exists"
+            exit 1
+          fi
       - name: Build debug APK
         run: |
           cd android
